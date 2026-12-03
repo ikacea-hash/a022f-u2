@@ -109,7 +109,7 @@ tune-$(CONFIG_CPU_V6K)		=$(call cc-option,-mtune=arm1136j-s,-mtune=strongarm)
 tune-y := $(tune-y)
 
 ifeq ($(CONFIG_AEABI),y)
-CFLAGS_ABI	:=-mabi=aapcs-linux -mfpu=vfp
+CFLAGS_ABI := -mabi=aapcs -march=armv7-a -marm -mfpu=vfp
 else
 CFLAGS_ABI	:=$(call cc-option,-mapcs-32,-mabi=apcs-gnu) $(call cc-option,-mno-thumb-interwork,)
 endif
@@ -119,7 +119,7 @@ CFLAGS_ABI	+=-funwind-tables
 endif
 
 ifeq ($(cc-name),clang)
-CFLAGS_ABI	+= -meabi gnu
+CFLAGS_ABI += -mabi=aapcs
 endif
 
 # Accept old syntax despite ".syntax unified"
