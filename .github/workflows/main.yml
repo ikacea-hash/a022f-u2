@@ -19,12 +19,15 @@ jobs:
 
       - name: Download Toolchain (Clang 11.0.1 r383902 + GCC)
         run: |
-          mkdir -p toolchain/clang toolchain/gcc-arm toolchain/gcc-aarch64
-          curl -L https://github.com/CyanogenMod/android_prebuilts_clang_kernel_linux-x86_clang-r383902/archive/refs/heads/cm-14.1.tar.gz -o clang.tar.gz
-          tar -xzf clang.tar.gz -C toolchain/clang --strip-components=1
-          git clone --depth 1 https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9 toolchain/gcc-arm
-          git clone --depth 1 https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9 toolchain/gcc-aarch64
-
+           mkdir -p toolchain/gcc-arm toolchain/gcc-aarch64
+    
+           # Baixa o Clang via git clone (não é bloqueado)
+            git clone --depth 1 https://github.com/LineageOS/android_prebuilts_clang_kernel_linux-x86_clang-r383902.git toolchain/clang
+    
+           # Baixa os GCCs
+           git clone --depth 1 https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9 toolchain/gcc-arm
+           git clone --depth 1 https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9 toolchain/gcc-aarch64
+    
       - name: Patch Makefile for Clang
         run: |
           perl -pi -e 's/-mapcs//g; s/-mno-sched-prolog//g; s/-Werror[=a-z0-9-]*//g; s/-march=armv5t//g; s/-mtune=arm9//g; s/-mfloat-abi=softfp//g; s/-implicit-function-declaration//g; s/-mabi=aapcs-linux//g' $(find . -name "Makefile" -o -name "Kbuild")
