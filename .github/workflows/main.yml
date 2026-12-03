@@ -25,11 +25,17 @@ jobs:
 
          # Remove flags antigas do GCC que o Clang não suporta
          perl -pi -e 's/-mapcs//g; s/-mno-sched-prolog//g; s/-Werror[=a-z0-9-]*//g; s/-march=armv5t//g; s/-mtune=arm9//g; s/-mfloat-abi=softfp//g; s/-implicit-function-declaration//g; s/-mabi=aapcs-linux//g' $(find . -name "Makefile" -o -name "Kbuild")
+
+      - name: Download Clang 12
+        run: |
+         mkdir -p ${{ github.workspace }}/clang-new
+         curl -L https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/android12-release/clang-r416183b.tar.gz -o clang12.tar.gz
+         tar -xzf clang12.tar.gz -C ${{ github.workspace }}/clang-new
          
       - name: Start Building Kernel
         run: |
           # Caminhos para o Clang e GCC que já estão no repositório
-          CLANG_PATH="${GITHUB_WORKSPACE}/toolchain/clang/host/linux-x86/clang-r383902/bin"
+          CLANG_PATH="${GITHUB_WORKSPACE}/clang-new/bin"
           GCC64_PATH="${GITHUB_WORKSPACE}/toolchain/android_prebuilts_gcc_linux-x86_arm_arm-linux-androideabi-4.9/bin"
           export PATH="$CLANG_PATH:$GCC64_PATH:$PATH"
 
