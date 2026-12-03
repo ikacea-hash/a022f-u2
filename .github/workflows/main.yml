@@ -28,7 +28,7 @@ jobs:
       - name: Patch Makefile for Clang
         run: |
           # 1. Remove as flags que o Clang 11 não suporta de TODOS os arquivos Makefile/Kbuild
-          find . \( -name 'Makefile' -o -name 'Kbuild' \) -type f | xargs sed -i -E 's/-mapcs//g; s/-mno-sched-prolog//g; s/-Werror[=a-z0-9-]*//g; s/-march=armv5t//g; s/-mtune=arm9//g; s/-mfloat-abi=softfp//g'
+          find . \( -name 'Makefile' -o -name 'Kbuild' \) -type f | xargs sed -i -E 's/-mapcs//g; s/-mno-sched-prolog//g; s/-Werror[=a-z0-9-]*//g; s/-march=armv5t//g; s/-mtune=arm9//g; s/-mfloat-abi=softfp//g; s/-implicit-function-declaration//g; s/-mabi=aapcs-linux//g''
          
           # 2. Remove especificamente o argumento solto que o Clang não entende
           find . \( -name 'Makefile' -o -name 'Kbuild' \) -type f | xargs sed -i 's/-implicit-function-declaration//g'
