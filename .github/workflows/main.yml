@@ -34,7 +34,7 @@ jobs:
           find . \( -name 'Makefile' -o -name 'Kbuild' \) -type f | xargs sed -i 's/-implicit-function-declaration//g'
           
           # 3. (Opcional) Corrige o "unused variable" que é só warning, mas o Clang reclama
-           find . \( -name 'Makefile' -o -name 'Kbuild' \) -type f | xargs sed -i 's/-Wno-error//g'
+          find . \( -name 'Makefile' -o -name 'Kbuild' \) -type f | xargs sed -i 's/-Wno-error//g'
           
       - name: Start Building Kernel
         run: |
