@@ -26,14 +26,15 @@ jobs:
           git clone --depth 1 https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9 toolchain/gcc-aarch64
 
       - name: Patch Makefile for Clang
-        run: |
-          # Remove flags antigas que o Clang 11 não suporta
-          sed -i 's/-mapcs//g; s/-mno-sched-prolog//g' arch/arm/Makefile
-          sed -i 's/-Werror//g' Makefile
-          find . \( -name 'Makefile' -o -name 'Kbuild' \) -type f | xargs sed -i -E 's/-Werror[=a-z0-9-]*//g'
+       run: |
+          # 1. Remove as flags que o Clang 11 não suporta de TODOS os arquivos Makefile/Kbuild
+          find . \( -name 'Makefile' -o -name 'Kbuild' \) -type f | xargs sed -i -E 's/-mapcs//g; s/-mno-sched-prolog//g; s/-Werror[=a-z0-9-]*//g; s/-march=armv5t//g; s/-mtune=arm9//g; s/-mfloat-abi=softfp//g'
+         
+          # 2. Remove especificamente o argumento solto que o Clang não entende
+          find . \( -name 'Makefile' -o -name 'Kbuild' \) -type f | xargs sed -i 's/-implicit-function-declaration//g'
           
-          # Corrige o erro de sintaxe do implicit-function-declaration
-          sed -i 's/\(([[:space:]]*)\)-implicit-function-declaration/\1-Wno-implicit-function-declaration/g' Makefile
+          # 3. (Opcional) Corrige o "unused variable" que é só warning, mas o Clang reclama
+           find . \( -name 'Makefile' -o -name 'Kbuild' \) -type f | xargs sed -i 's/-Wno-error//g'
           
       - name: Start Building Kernel
         run: |
