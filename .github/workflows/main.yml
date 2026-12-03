@@ -26,7 +26,7 @@ jobs:
           git clone --depth 1 https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9 toolchain/gcc-aarch64
 
       - name: Patch Makefile for Clang
-       run: |
+        run: |
           # 1. Remove as flags que o Clang 11 não suporta de TODOS os arquivos Makefile/Kbuild
           find . \( -name 'Makefile' -o -name 'Kbuild' \) -type f | xargs sed -i -E 's/-mapcs//g; s/-mno-sched-prolog//g; s/-Werror[=a-z0-9-]*//g; s/-march=armv5t//g; s/-mtune=arm9//g; s/-mfloat-abi=softfp//g'
          
