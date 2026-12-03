@@ -33,8 +33,8 @@ jobs:
           find . \( -name 'Makefile' -o -name 'Kbuild' \) -type f | xargs sed -i -E 's/-Werror[=a-z0-9-]*//g'
           
           # Corrige o erro de sintaxe do implicit-function-declaration
-          sed -i 's/\(([[:space:]]*)\)-implicit-function-declaration/\1-Wno-implicit-function-declaration/' Makefile
-
+          sed -i 's/\(([[:space:]]*)\)-implicit-function-declaration/\1-Wno-implicit-function-declaration/g' Makefile
+          
       - name: Start Building Kernel
         run: |
           CLANG_PATH="${GITHUB_WORKSPACE}/toolchain/clang/bin"
