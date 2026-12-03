@@ -28,9 +28,8 @@ jobs:
 
       - name: Download Clang 12
         run: |
-         mkdir -p ${{ github.workspace }}/clang-new
-         curl -L https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/android12-release/clang-r416183b.tar.gz -o clang12.tar.gz
-         tar -xzf clang12.tar.gz -C ${{ github.workspace }}/clang-new
+         rm -rf ${GITHUB_WORKSPACE}/clang-new
+         git clone --depth 1 https://github.com/CyanogenMod/android_prebuilts_clang_kernel_linux-x86_clang-r416183b.git ${GITHUB_WORKSPACE}/clang-new
          
       - name: Start Building Kernel
         run: |
