@@ -36,8 +36,7 @@ jobs:
           export KBUILD_BUILD_USER="builder"
           export KBUILD_BUILD_HOST="github-actions"
 
-          CCX="clang --target=arm-linux-gnueabi --gcc-toolchain=${GITHUB_WORKSPACE}/toolchain/android_prebuilts_gcc_linux-x86_arm_arm-linux-androideabi-4.9 -Wno-error -Wno-incompatible-pointer-types -Wno-typedef-redefinition -Wno-return-type -Wno-implicit-function-declaration -Wno-int-conversion -Wno-format -Wno-unused-command-line-argument"
-
+          CCX="clang --target=arm-linux-gnueabi -marm -mabi=gnu --gcc-toolchain=${GITHUB_WORKSPACE}/toolchain/android_prebuilts_gcc_linux-x86_arm_arm-linux-androideabi-4.9 -Wno-error -Wno-incompatible-pointer-types -Wno-typedef-redefinition -Wno-return-type -Wno-implicit-function-declaration -Wno-int-conversion -Wno-format -Wno-unused-command-line-argument"
           set -o pipefail
 
           make ARCH=arm O=out CC="$CCX" CROSS_COMPILE=arm-linux-gnueabi- a02_defconfig
