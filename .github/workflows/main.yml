@@ -19,7 +19,8 @@ jobs:
 
       - name: Patch Makefile for Clang
         run: |
-          perl -pi -e 's/-mapcs//g; s/-mno-sched-prolog//g; s/-Werror[=a-z0-9-]*//g; s/-march=armv5t//g; s/-mtune=arm9//g; s/-mfloat-abi=softfp//g; s/-implicit-function-declaration//g; s/-mabi=aapcs-linux//g' $(find . -name "Makefile" -o -name "Kbuild")
+          sed -i 's/CFLAGS_ABI := -mabi=aapcs-linux/CFLAGS_ABI := -mabi=gnu/' arch/arm/Makefile
+          sed -i 's/CFLAGS_ABI += -meabi gnu/CFLAGS_ABI += -mabi=gnu/' arch/arm/Makefile
 
       - name: Start Building Kernel
         run: |
