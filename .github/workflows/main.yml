@@ -19,9 +19,9 @@ jobs:
 
       - name: Patch Makefile for Clang
         run: |
-         # Corrige a ABI do arch/arm/Makefile
-         sed -i 's/CFLAGS_ABI := -mabi=aapcs-linux/CFLAGS_ABI := -mabi=gnu/' arch/arm/Makefile
-         sed -i 's/CFLAGS_ABI += -meabi gnu/CFLAGS_ABI += -mabi=gnu/' arch/arm/Makefile
+         sed -i 's/CFLAGS_ABI := -mabi=aapcs-linux/CFLAGS_ABI := -mabi=aapcs/' arch/arm/Makefile
+         sed -i 's/CFLAGS_ABI += -meabi gnu/CFLAGS_ABI += -mabi=aapcs/' arch/arm/Makefile
+         perl -pi -e 's/-mapcs//g; s/-mno-sched-prolog//g; s/-Werror[=a-z0-9-]*//g; s/-march=armv5t//g; s/-mtune=arm9//g; s/-mfloat-abi=softfp//g; s/-implicit-function-declaration//g' $(find . -name "Makefile" -o -name "Kbuild")
 
          # Remove flags antigas do GCC que o Clang não suporta
          perl -pi -e 's/-mapcs//g; s/-mno-sched-prolog//g; s/-Werror[=a-z0-9-]*//g; s/-march=armv5t//g; s/-mtune=arm9//g; s/-mfloat-abi=softfp//g; s/-implicit-function-declaration//g; s/-mabi=aapcs-linux//g' $(find . -name "Makefile" -o -name "Kbuild")
@@ -42,7 +42,7 @@ jobs:
           export KBUILD_BUILD_USER="builder"
           export KBUILD_BUILD_HOST="github-actions"
 
-          CCX="clang --target=arm-linux-gnueabi -marm -mabi=gnu --gcc-toolchain=${GITHUB_WORKSPACE}/toolchain/android_prebuilts_gcc_linux-x86_arm_arm-linux-androideabi-4.9 -Wno-error -Wno-incompatible-pointer-types -Wno-typedef-redefinition -Wno-return-type -Wno-implicit-function-declaration -Wno-int-conversion -Wno-format -Wno-unused-command-line-argument"
+          CCX="clang --target=arm-linux-gnueabi -marm -mabi=aapcs --gcc-toolchain=...
           set -o pipefail
 
           make ARCH=arm O=out CC="$CCX" CROSS_COMPILE=arm-linux-gnueabi- a02_defconfig
